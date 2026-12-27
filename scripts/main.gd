@@ -209,7 +209,7 @@ func _show_menu_panel() -> void:
     var level_pick := OptionButton.new()
     for i in BOSSES.size():
         level_pick.add_item("%d. %s — %s" % [i+1, BOSSES[i].name, MAP_NAMES[i]], i)
-        level_pick.set_item_disabled(i > int(save_data.completed))
+        level_pick.set_item_disabled(i, i > int(save_data.completed))
     level_pick.select(min(level_index, int(save_data.completed)))
     level_pick.item_selected.connect(func(i): level_index = i)
     v.add_child(level_pick)
@@ -345,7 +345,8 @@ func _tree(pos: Vector3, scale_value: float, snow: bool = false) -> void:
     arena_root.add_child(trunk)
     for k in 3:
         var crown := MeshInstance3D.new()
-        var cone := ConeMesh.new()
+        var cone := CylinderMesh.new()
+        cone.top_radius = 0.0
         cone.bottom_radius = (1.1 - float(k)*0.2) * scale_value
         cone.height = 1.7 * scale_value
         crown.mesh = cone
@@ -399,7 +400,7 @@ func _build_tank(kind: String, is_player: bool) -> Node3D:
     for side in [-1,1]:
         _box(root,Vector3(0,0.52,side*hull_w*0.43),Vector3(hull_len,0.72,0.48),track_mat.albedo_color)
         for i in wheel_count:
-            var x := -hull_len*0.42 + float(i)*hull_len*0.84/max(1,wheel_count-1)
+            var x: float = -hull_len*0.42 + float(i)*hull_len*0.84/max(1,wheel_count-1)
             _cylinder(root,Vector3(x,0.52,side*(hull_w*0.43+0.02)),0.34 if kind != "ratte" else 0.48,0.22,wheel_mat,Vector3(90,0,0))
         for link in 18:
             var x2 := -hull_len*0.48 + float(link)*hull_len*0.96/17.0

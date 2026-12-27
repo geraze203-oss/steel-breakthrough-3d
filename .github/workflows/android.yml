@@ -68,7 +68,7 @@ jobs:
           GODOT="godot-bin/Godot_v4.3-stable_linux.x86_64"
           "$GODOT" --headless --path . --editor --quit
           mkdir -p build
-          "$GODOT" --headless --path . --export-debug "Android" build/SteelBreakthrough.apk
+          "$GODOT" --headless --path . --verbose --export-debug "Android" build/SteelBreakthrough.apk
           test -s build/SteelBreakthrough.apk
 
       - name: Upload APK artifact

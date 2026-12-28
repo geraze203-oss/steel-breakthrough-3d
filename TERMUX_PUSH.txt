@@ -1,0 +1,8 @@
+ОДНА КОМАНДА ДЛЯ TERMUX
+
+Предполагается, что архив скачан Android в папку Download, старый репозиторий уже клонирован в ~/steel-breakthrough-3d-repo, а gh/git уже настроены.
+
+cd ~/steel-breakthrough-3d-repo && unzip -o ~/storage/downloads/steel-breakthrough-3d-one-shot.zip -d . && git add -A && (git commit -m "Prepare Android co-op build" || true) && git push origin main
+
+Если Termux пишет, что unzip не найден: pkg install unzip -y
+Если ~/storage/downloads недоступна: один раз выполни termux-setup-storage и разреши доступ к файлам.

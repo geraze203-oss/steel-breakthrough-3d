@@ -191,7 +191,7 @@ func _show_menu_panel() -> void:
     for i in PLAYER_TANKS.size():
         var t: Dictionary = PLAYER_TANKS[i]
         pick.add_item("%s — %s золота" % [t.name, str(t.cost)], i)
-        pick.set_item_disabled(i, not (save_data.owned as Array).has(t.id) or save_data.gold < t.cost)
+        pick.set_item_disabled(i, not (save_data.owned as Array).has(t.id) and save_data.gold < t.cost)
     pick.select(player_index)
     pick.item_selected.connect(func(i): 
         var t: Dictionary = PLAYER_TANKS[i]
